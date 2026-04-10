@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOAST — Windsor's Favourite Breakfast & Brunch</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --egg:#FFC107;
+  --toast:#8D6E63;
+  --butter:#FFF8E1;
+  --jam:#D32F2F;
+  --dark:#2C1810;
+  --cream:#FFFDF5;
+  --warmgrey:#5D4037;
+  --coffee:#3E2723;
+  --maple:#E65100;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:2rem;position:relative;
+  background:
+    radial-gradient(ellipse at 30% 80%,rgba(255,193,7,.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 20%,rgba(141,110,99,.08) 0%,transparent 50%),
+    var(--cream);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='%238D6E63' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;background:var(--egg);color:var(--dark);
+  font-family:'Caveat',cursive;font-size:1.1rem;padding:.4rem 1.4rem;
+  border-radius:30px;transform:rotate(-2deg);margin-bottom:1.5rem;
+  animation:popIn .5s ease-out both;
+}
+.hero h1{
+  font-family:'Fraunces',serif;font-weight:900;font-size:clamp(3.5rem,9vw,7rem);
+  line-height:.95;color:var(--dark);margin-bottom:.5rem;letter-spacing:-2px;
+  animation:slideUp .7s ease-out both;
+}
+.hero h1 .highlight{color:var(--maple);font-style:italic}
+.hero .tagline{
+  font-family:'Caveat',cursive;font-size:clamp(1.2rem,3vw,1.7rem);
+  color:var(--warmgrey);margin-bottom:2rem;animation:slideUp .7s .15s ease-out both;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:slideUp .7s .3s ease-out both}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2rem;
+  border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;
+  text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);cursor:pointer;border:none;
+}
+.btn-primary{background:var(--jam);color:white;box-shadow:0 4px 20px rgba(211,47,47,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(211,47,47,.4)}
+.btn-secondary{background:white;color:var(--dark);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+
+.hero-info{
+  margin-top:2.5rem;display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;
+  font-size:.95rem;color:var(--warmgrey);animation:slideUp .7s .45s ease-out both;
+}
+.hero-info span{display:flex;align-items:center;gap:.4rem}
+
+/* MARQUEE */
+.marquee{
+  background:var(--coffee);color:var(--egg);padding:.7rem 0;overflow:hidden;
+  white-space:nowrap;font-family:'Caveat',cursive;font-size:1.1rem;letter-spacing:2px;
+}
+.marquee-track{display:inline-block;animation:scroll 22s linear infinite}
+.marquee-track span{padding:0 1.5rem}
+
+/* ABOUT */
+.about{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;
+  margin:0 auto;padding:6rem 2rem;align-items:center;
+}
+.about-visual{
+  height:400px;border-radius:20px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--egg) 0%,var(--maple) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-visual .big-text{
+  font-family:'Fraunces',serif;font-weight:900;font-size:6rem;
+  color:rgba(255,255,255,.15);position:absolute;
+}
+.about-visual .inner{
+  font-family:'Caveat',cursive;color:white;font-size:1.5rem;
+  z-index:1;text-align:center;line-height:2;
+}
+.about-text h2{font-family:'Fraunces',serif;font-size:2.5rem;font-weight:900;margin-bottom:1.5rem;line-height:1.15}
+.about-text p{font-size:1.05rem;line-height:1.8;color:#666;margin-bottom:1rem}
+.stat-row{display:flex;gap:2rem;margin-top:2rem}
+.stat{text-align:center}
+.stat .num{font-family:'Fraunces',serif;font-weight:900;font-size:2.2rem;color:var(--jam)}
+.stat .label{font-size:.8rem;color:#999;margin-top:.2rem}
+
+/* MENU */
+.menu-section{background:var(--dark);color:white;padding:6rem 2rem}
+.menu-section .section-tag{
+  text-align:center;font-family:'Caveat',cursive;color:var(--egg);
+  font-size:1.1rem;letter-spacing:2px;margin-bottom:.3rem;
+}
+.menu-section h2{text-align:center;font-family:'Fraunces',serif;font-size:2.8rem;font-weight:900;margin-bottom:3rem}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.menu-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:2rem;transition:all .35s ease;position:relative;overflow:hidden;
+}
+.menu-card:hover{transform:translateY(-5px);border-color:var(--egg);background:rgba(255,255,255,.08)}
+.menu-card .icon{font-size:2.5rem;margin-bottom:1rem}
+.menu-card h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.menu-card p{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.6}
+.menu-card .fav{
+  position:absolute;top:1rem;right:1rem;background:var(--egg);color:var(--dark);
+  font-family:'Caveat',cursive;font-size:.75rem;padding:.2rem .7rem;border-radius:20px;
+}
+.menu-cta{text-align:center;margin-top:3rem}
+
+/* REVIEWS */
+.reviews{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.reviews .section-tag{
+  text-align:center;font-family:'Caveat',cursive;color:var(--maple);
+  font-size:1.1rem;margin-bottom:.3rem;
+}
+.reviews h2{text-align:center;font-family:'Fraunces',serif;font-size:2.8rem;font-weight:900;margin-bottom:1rem}
+.rating-bar{text-align:center;margin-bottom:3rem}
+.rating-bar .stars{font-size:1.8rem;color:var(--egg)}
+.rating-bar .score{font-family:'Fraunces',serif;font-weight:900;font-size:2.5rem;color:var(--dark)}
+.rating-bar .count{color:#999;font-size:.9rem}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.review-card{
+  background:white;border-radius:16px;padding:2rem;
+  box-shadow:0 2px 16px rgba(0,0,0,.04);transition:all .3s ease;position:relative;
+}
+.review-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.review-card .qm{
+  font-family:'Fraunces',serif;font-size:3.5rem;color:var(--egg);opacity:.4;
+  position:absolute;top:.5rem;left:1rem;line-height:1;
+}
+.review-card .text{font-size:.9rem;line-height:1.7;color:#666;margin-top:1.2rem;font-style:italic}
+.review-card .author{margin-top:.8rem;font-weight:700;font-size:.85rem;color:var(--dark)}
+.review-card .src{font-size:.7rem;color:#bbb}
+.review-card .stars-sm{color:var(--egg);font-size:.85rem;margin-top:.4rem}
+
+/* INFO */
+.info{background:var(--toast);color:white;padding:5rem 2rem}
+.info-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem}
+.info-block h3{font-family:'Caveat',cursive;font-size:1.5rem;margin-bottom:1rem;color:var(--egg)}
+.info-block p,.info-block a{color:rgba(255,255,255,.8);line-height:1.8;font-size:.95rem;text-decoration:none}
+.info-block a:hover{color:white;text-decoration:underline}
+
+/* CTA */
+.final-cta{
+  text-align:center;padding:6rem 2rem;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,193,7,.08) 0%,transparent 60%),var(--cream);
+}
+.final-cta h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1rem}
+.final-cta p{font-size:1.05rem;color:#888;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+
+footer{background:var(--dark);color:rgba(255,255,255,.4);text-align:center;padding:2rem;font-size:.8rem}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:rotate(-2deg) scale(.8)}to{opacity:1;transform:rotate(-2deg) scale(1)}}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+@media(max-width:768px){
+  .about{grid-template-columns:1fr;gap:2rem}
+  .about-visual{height:260px}
+  .stat-row{gap:1rem}
+  .review-grid{grid-template-columns:1fr}
+  .hero-info{flex-direction:column;gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-badge">Windsor's #1 Breakfast Spot</div>
+  <h1>TOAST<span class="highlight">.</span></h1>
+  <p class="tagline">Breakfast & brunch worth waking up for</p>
+  <div class="hero-ctas">
+    <a href="https://www.skipthedishes.com/toast-restaurant-erie-street-e" class="btn btn-primary">
+      Order Delivery
+    </a>
+    <a href="tel:5199151023" class="btn btn-secondary">
+      Call (519) 915-1023
+    </a>
+  </div>
+  <div class="hero-info">
+    <span>📍 653 Erie St E, Windsor</span>
+    <span>⏰ Tue–Fri 8am–3pm · Sat–Sun 8am–3pm</span>
+    <span>⭐ 4.5 stars · 595 reviews</span>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>eggs benedict</span><span>☕</span>
+    <span>red velvet pancakes</span><span>🍳</span>
+    <span>breakfast poutine</span><span>🥞</span>
+    <span>s'mores waffles</span><span>☕</span>
+    <span>california benny</span><span>🍳</span>
+    <span>greek skillet</span><span>🥞</span>
+    <span>mimosas & cocktails</span><span>☕</span>
+    <span>eggs benedict</span><span>🍳</span>
+    <span>red velvet pancakes</span><span>🥞</span>
+    <span>breakfast poutine</span><span>☕</span>
+    <span>s'mores waffles</span><span>🍳</span>
+    <span>california benny</span><span>🥞</span>
+  </div>
+</div>
+
+<section class="about">
+  <div class="about-visual">
+    <div class="big-text">EST.</div>
+    <div class="inner">Breakfast Done<br>Differently<br>on Erie Street</div>
+  </div>
+  <div class="about-text">
+    <h2>Not Just Breakfast. An Experience.</h2>
+    <p>TOAST isn't your average breakfast spot. Located on Erie Street East in the heart of Windsor, we've built a reputation for creative, unforgettable brunch dishes — from our famous Red Velvet Pancakes to our Authentic Breakfast Poutine.</p>
+    <p>Family-run with heart and hustle, we serve up generous portions, free coffee refills, and the kind of warm hospitality that keeps people coming back every weekend. Whether you're a local or just passing through, there's a reason people say we're the best breakfast in Windsor.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">595</div><div class="label">Facebook Reviews</div></div>
+      <div class="stat"><div class="num">98%</div><div class="label">Recommend</div></div>
+      <div class="stat"><div class="num">4.5★</div><div class="label">Average Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section">
+  <div class="section-tag">What to order</div>
+  <h2>Menu Favourites</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="fav">Fan Favourite</div>
+      <div class="icon">🥞</div>
+      <h3>Red Velvet Pancakes</h3>
+      <p>Thick, fluffy red velvet pancakes topped with cream cheese glaze, fresh strawberries, and drizzled with chocolate sauce.</p>
+    </div>
+    <div class="menu-card">
+      <div class="fav">Must Try</div>
+      <div class="icon">🍳</div>
+      <h3>California Benedict</h3>
+      <p>Perfectly poached eggs on a fresh English muffin with avocado, smothered in rich, creamy hollandaise sauce.</p>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🍟</div>
+      <h3>Breakfast Poutine</h3>
+      <p>A Canadian twist on the classic — crispy fries topped with golden gravy, cheese curds, and your choice of breakfast meat.</p>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🧇</div>
+      <h3>S'mores Waffles</h3>
+      <p>Belgian waffle loaded with Nutella, marshmallow, graham cracker, chocolate sauce, and whipped cream. Dangerously good.</p>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🍗</div>
+      <h3>Chicken & Waffles</h3>
+      <p>Crispy Louisiana-style boneless fried chicken served on a golden Belgian waffle. Sweet meets savoury perfection.</p>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🥗</div>
+      <h3>Skillets & Salads</h3>
+      <p>Greek skillet, Caesar salad, wraps, burgers, and a full lunch menu. There's something for everyone at TOAST.</p>
+    </div>
+  </div>
+  <div class="menu-cta">
+    <a href="https://www.skipthedishes.com/toast-restaurant-erie-street-e" class="btn" style="background:var(--egg);color:var(--dark);box-shadow:0 4px 20px rgba(255,193,7,.3)">See Full Menu & Order</a>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="section-tag">What people say</div>
+  <h2>Loved by Windsor</h2>
+  <div class="rating-bar">
+    <div class="stars">★★★★★</div>
+    <div class="score">4.5</div>
+    <div class="count">595 reviews on Facebook · 98% recommend</div>
+  </div>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">I loved this place! Food was fantastic. Cannot say enough about our experience — I would move to Windsor just to eat here every day.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">Visitor from out of town</div>
+      <div class="src">TripAdvisor</div>
+    </div>
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">Owner was very hospitable and kind. Portions were great. Free coffee refills. Really a good place to spend time with people you care about.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">Local Regular</div>
+      <div class="src">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">Loved the red velvet pancakes! The California Eggs Benedict and French Toast were both great. One of our favourite meals on our trip.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">Visiting Couple</div>
+      <div class="src">TripAdvisor</div>
+    </div>
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">If there ever was a brunch experience that is fairly priced and unforgettable, this is it. The excellent hospitality alongside the amazingly good food makes it special.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">First-time Visitor</div>
+      <div class="src">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">We were 10 people and they quickly rearranged tables to accommodate us. Staff is very friendly, service is excellent. Loved the food and ambiance.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">Group Diner</div>
+      <div class="src">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="qm">"</div>
+      <div class="text">The best breakfast/lunch in Windsor in my opinion. Great food, great atmosphere. The servers and staff were very friendly and nice.</div>
+      <div class="stars-sm">★★★★★</div>
+      <div class="author">Windsor Local</div>
+      <div class="src">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="info-grid">
+    <div class="info-block">
+      <h3>Find Us</h3>
+      <p>
+        653 Erie Street East<br>
+        Windsor, ON N9A 3Y1<br><br>
+        <a href="https://www.google.com/maps/search/?api=1&query=653+Erie+St+E+Windsor+ON">Get Directions →</a>
+      </p>
+    </div>
+    <div class="info-block">
+      <h3>Hours</h3>
+      <p>
+        Monday: Closed<br>
+        Tuesday – Friday: 8am – 3pm<br>
+        Saturday – Sunday: 8am – 3pm
+      </p>
+    </div>
+    <div class="info-block">
+      <h3>Contact & Order</h3>
+      <p>
+        <a href="tel:5199151023">📞 (519) 915-1023</a><br>
+        <a href="https://www.skipthedishes.com/toast-restaurant-erie-street-e">🛒 Skip The Dishes</a><br>
+        <a href="https://www.facebook.com/TOAST2016/">📘 Facebook</a><br>
+        ✉️ toast2634@gmail.com
+      </p>
+    </div>
+    <div class="info-block">
+      <h3>Good to Know</h3>
+      <p>
+        ✓ Dine-in & curbside pickup<br>
+        ✓ Delivery via Skip The Dishes<br>
+        ✓ Gluten-free options available<br>
+        ✓ Vegetarian & vegan options<br>
+        ✓ Cocktails & mimosas<br>
+        ✓ Walk-ins welcome — no reservations
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Hungry Yet?</h2>
+  <p>Life's too short for boring breakfasts. Come see why Windsor wakes up for TOAST.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="https://www.skipthedishes.com/toast-restaurant-erie-street-e" class="btn btn-primary">Order Now</a>
+    <a href="tel:5199151023" class="btn btn-secondary">Call Us</a>
+  </div>
+</section>
+
+<footer>&copy; 2026 TOAST Restaurant. All rights reserved. Windsor, Ontario.</footer>
+
+</body>
+</html>
